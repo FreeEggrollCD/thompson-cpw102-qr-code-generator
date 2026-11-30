@@ -55,10 +55,9 @@ def main() -> None:
     output_file:str = png_filename(get_input("Enter a filename: "))
     try:
         save_qr(u_input, output_file)
-        print(f"Saved {output_file}")
+        print(f"Saved '{output_file}'")
     except Exception as e:
-        print(f"Error saving QR code: {e}")
-        print(output_file)
+        print(f"{type(e).__name__}: {e}")
 
 if __name__ == "__main__":
     main()
